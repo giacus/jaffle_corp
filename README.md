@@ -7,8 +7,15 @@ migrations.
 
 The company is fictional, the data is synthetic, and the default stack is dbt
 Core plus DuckDB. No warehouse credentials or dbt Cloud account are required.
-Every dbt project requires the tested dbt Core 1.11.16 release, and bootstrap
-installs the exact transitive Python versions in `requirements.lock.txt`.
+Every maintained project under `projects/` requires the tested dbt Core 1.11.16
+release, and bootstrap installs the exact transitive Python versions in
+`requirements.lock.txt`.
+
+Isolated compatibility cases under `test/fixtures/` have their own explicit
+version contracts. The [settlement family projection fixture](test/fixtures/dbt-family-projection/README.md)
+builds the same saved source on Core and native dbt, while the
+[dbt 2 semantic fixture](test/fixtures/dbt2-semantic-graph/README.md) exercises the
+model-attached specification.
 
 `jaffle-corp` is the human-facing fixture name, `jaffle_corp` is the repository
 and dbt profile identifier, and `shared`, `platform`, `finance`, and the other

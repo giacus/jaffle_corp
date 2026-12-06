@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: metricflow_time_spine
+    description: Daily spine for the two settlement reporting dates.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: Settlement reporting date.
+        data_type: date
+        granularity: day

@@ -1,0 +1,13 @@
+name: jaffle_corp_family_projection
+version: '0.1.0'
+config-version: 2
+profile: jaffle_corp_family_projection
+require-dbt-version: '>=1.10.0,<3.0.0'
+model-paths: ['./models']
+seed-paths: ['seeds']
+models:
+  jaffle_corp_family_projection:
+    +tags: [settlements]
+    reconciliation:
+      +materialized: table
+      +tags: [reconciled]

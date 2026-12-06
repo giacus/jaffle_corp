@@ -1,0 +1,50 @@
+version: 2
+models:
+  - name: settlement_events
+    description: Gateway settlement events reconciled to customer accounts.
+    columns:
+      - {name: settlement_event_id, description: Unique gateway settlement event., data_type: varchar}
+      - {name: customer_id, description: Customer receiving the settlement., data_type: varchar}
+      - {name: occurred_at, description: Gateway event timestamp., data_type: timestamp}
+      - {name: occurred_on, description: Gateway event date., data_type: date}
+      - {name: gross_amount, description: Gross event amount in USD., data_type: decimal}
+      - {name: settled_amount, description: Amount settled in USD., data_type: decimal}
+      - {name: settled_event_count, description: One for a positive settlement and zero otherwise., data_type: integer}
+semantic_models:
+  - name: settlement_events
+    description: Legacy settlement reconciliation semantics.
+    model: ref('settlement_events')
+    defaults:
+      agg_time_dimension: occurred_on
+    entities:
+      - {name: settlement_event, type: primary, expr: settlement_event_id}
+      - {name: customer, type: foreign, expr: customer_id}
+    dimensions:
+      - name: occurred_on
+        type: time
+        type_params: {time_granularity: day}
+    measures:
+      - name: gross_amount_total
+        label: Gross Amount Total
+        agg: sum
+        expr: gross_amount
+        create_metric: true
+      - {name: settled_amount, agg: sum, expr: settled_amount}
+metrics:
+  - name: settled_amount_total
+    label: Settled Amount Total
+    type: simple
+    type_params: {measure: settled_amount}
+  - name: unsettled_amount_total
+    label: Unsettled Amount Total
+    type: derived
+    type_params:
+      expr: gross_amount_total - settled_amount_total
+      metrics:
+        - {name: gross_amount_total}
+        - {name: settled_amount_total}
+saved_queries:
+  - name: daily_settlements
+    query_params:
+      metrics: [gross_amount_total, settled_amount_total]
+      group_by: ["TimeDimension('metric_time', 'day')"]
