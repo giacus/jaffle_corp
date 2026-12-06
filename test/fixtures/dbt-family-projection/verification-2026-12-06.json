@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "kind": "jaffle-family-projection",
+  "fixture": "test/fixtures/dbt-family-projection",
+  "runnerSha256": "3e4f4698c3130aea59c22c45febe075a06c394324626abda5aa9965d5aed5e2e",
+  "fixtureFiles": [
+    {
+      "path": "dbt_project.yml",
+      "bytes": 336,
+      "sha256": "7b75bd94ae5d2c369b93e40205062819c3235f6c0048d46a67979097333f2b60"
+    },
+    {
+      "path": "models/metricflow_time_spine.sql",
+      "bytes": 102,
+      "sha256": "58d938f55bf9cb3d78b1b3eaa8e738f571b0b5ea4da9809b929a51a96fe36620"
+    },
+    {
+      "path": "models/metricflow_time_spine.yml",
+      "bytes": 313,
+      "sha256": "982c14f34db0b01b197dedf4c1210dd05e2bc9e5bcc150bd90c7de1200a06d05"
+    },
+    {
+      "path": "models/reconciliation/settlement_events.sql",
+      "bytes": 380,
+      "sha256": "879e80cce60a0d6f87c4f0fc83b65b1ab7f8eb9a548d256ab51fab0b190da234"
+    },
+    {
+      "path": "models/reconciliation/settlement_events.yml",
+      "bytes": 2020,
+      "sha256": "eadcdbbb187761b1c4054ccf5a3540c45dc4b535d9a019ba0f391c180b61bb62"
+    },
+    {
+      "path": "seeds/raw_settlement_events.csv",
+      "bytes": 251,
+      "sha256": "e7efacea44ef83e3a95edb15cd118bf50134217e9473789d2fca6e1079f62792"
+    }
+  ],
+  "executables": [
+    {
+      "label": "core-1.11.16",
+      "sha256": "f3045acc4c8a7b72b04a430e6db3b93d05ab7ae896ebf4efec51235e6e16d3b2",
+      "unchanged": true
+    },
+    {
+      "label": "native-2.0.11",
+      "sha256": "5625935540c1fa71feb4ca63af037099e04a8848d5402d85e4ed8b98ab9cc18f",
+      "unchanged": true
+    },
+    {
+      "label": "native-2.0.15",
+      "sha256": "79cd5fbb5912cc6cd330094c7dd93fbb6be8349f7a236f4b8090dcbf8134921c",
+      "unchanged": true
+    }
+  ],
+  "allExpectedBehaviorVerified": true,
+  "asOf": "2026-12-06",
+  "rawReceiptSha256": "ca4c3a6a0c83dcd8b0847bc3db56f30be9ece28e27972c14e59f3a6e98bed520",
+  "cases": [
+    {
+      "executable": "core-1.11.16",
+      "version": "1.11.16",
+      "normalizedResourcePath": false,
+      "exitCode": 0,
+      "manifestSha256": "f489dce3cecd4ea4134b9442536db0a6075adb1dc372f038d0f5c5b60133383b",
+      "nodes": [
+        "metric.jaffle_corp_family_projection.gross_amount_total",
+        "metric.jaffle_corp_family_projection.settled_amount_total",
+        "metric.jaffle_corp_family_projection.unsettled_amount_total",
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "saved_query.jaffle_corp_family_projection.daily_settlements",
+        "seed.jaffle_corp_family_projection.raw_settlement_events",
+        "semantic_model.jaffle_corp_family_projection.settlement_events"
+      ],
+      "edges": [
+        [
+          "metric.jaffle_corp_family_projection.gross_amount_total",
+          "semantic_model.jaffle_corp_family_projection.settlement_events"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.settled_amount_total",
+          "semantic_model.jaffle_corp_family_projection.settlement_events"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.unsettled_amount_total",
+          "metric.jaffle_corp_family_projection.gross_amount_total"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.unsettled_amount_total",
+          "metric.jaffle_corp_family_projection.settled_amount_total"
+        ],
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ],
+        [
+          "saved_query.jaffle_corp_family_projection.daily_settlements",
+          "metric.jaffle_corp_family_projection.gross_amount_total"
+        ],
+        [
+          "saved_query.jaffle_corp_family_projection.daily_settlements",
+          "metric.jaffle_corp_family_projection.settled_amount_total"
+        ],
+        [
+          "semantic_model.jaffle_corp_family_projection.settlement_events",
+          "model.jaffle_corp_family_projection.settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "table",
+        "tags": [
+          "settlements",
+          "reconciled"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    },
+    {
+      "executable": "core-1.11.16",
+      "version": "1.11.16",
+      "normalizedResourcePath": true,
+      "exitCode": 0,
+      "manifestSha256": "d7fb5a3c9f265abc080e8dd793ce9bd41927e8687d993257e5b0687dcfd9f308",
+      "nodes": [
+        "metric.jaffle_corp_family_projection.gross_amount_total",
+        "metric.jaffle_corp_family_projection.settled_amount_total",
+        "metric.jaffle_corp_family_projection.unsettled_amount_total",
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "saved_query.jaffle_corp_family_projection.daily_settlements",
+        "seed.jaffle_corp_family_projection.raw_settlement_events",
+        "semantic_model.jaffle_corp_family_projection.settlement_events"
+      ],
+      "edges": [
+        [
+          "metric.jaffle_corp_family_projection.gross_amount_total",
+          "semantic_model.jaffle_corp_family_projection.settlement_events"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.settled_amount_total",
+          "semantic_model.jaffle_corp_family_projection.settlement_events"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.unsettled_amount_total",
+          "metric.jaffle_corp_family_projection.gross_amount_total"
+        ],
+        [
+          "metric.jaffle_corp_family_projection.unsettled_amount_total",
+          "metric.jaffle_corp_family_projection.settled_amount_total"
+        ],
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ],
+        [
+          "saved_query.jaffle_corp_family_projection.daily_settlements",
+          "metric.jaffle_corp_family_projection.gross_amount_total"
+        ],
+        [
+          "saved_query.jaffle_corp_family_projection.daily_settlements",
+          "metric.jaffle_corp_family_projection.settled_amount_total"
+        ],
+        [
+          "semantic_model.jaffle_corp_family_projection.settlement_events",
+          "model.jaffle_corp_family_projection.settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "table",
+        "tags": [
+          "settlements",
+          "reconciled"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    },
+    {
+      "executable": "native-2.0.11",
+      "version": "2.0.11",
+      "normalizedResourcePath": false,
+      "exitCode": 0,
+      "manifestSha256": "4e96bea2185fb81bde8b56c8a28c6a128ab3eb143052bfc24ff59646fedd5597",
+      "nodes": [
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "seed.jaffle_corp_family_projection.raw_settlement_events"
+      ],
+      "edges": [
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "models",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "view",
+        "tags": [
+          "settlements"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    },
+    {
+      "executable": "native-2.0.11",
+      "version": "2.0.11",
+      "normalizedResourcePath": true,
+      "exitCode": 0,
+      "manifestSha256": "1f7bbb23518b2206058d744f1e914986a9f2222edd70c038d51338839a8824dd",
+      "nodes": [
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "seed.jaffle_corp_family_projection.raw_settlement_events"
+      ],
+      "edges": [
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "table",
+        "tags": [
+          "settlements",
+          "reconciled"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    },
+    {
+      "executable": "native-2.0.15",
+      "version": "2.0.15",
+      "normalizedResourcePath": false,
+      "exitCode": 0,
+      "manifestSha256": "36d871b96c383bb79177c8f1b183660ac3394746462a1ecf8fa403e0eb958aae",
+      "nodes": [
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "seed.jaffle_corp_family_projection.raw_settlement_events"
+      ],
+      "edges": [
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "models",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "view",
+        "tags": [
+          "settlements"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    },
+    {
+      "executable": "native-2.0.15",
+      "version": "2.0.15",
+      "normalizedResourcePath": true,
+      "exitCode": 0,
+      "manifestSha256": "b461b66e41a1d9d1a864a289abe060749ea147294dd2f1499534c4de2287c1ba",
+      "nodes": [
+        "model.jaffle_corp_family_projection.metricflow_time_spine",
+        "model.jaffle_corp_family_projection.settlement_events",
+        "seed.jaffle_corp_family_projection.raw_settlement_events"
+      ],
+      "edges": [
+        [
+          "model.jaffle_corp_family_projection.settlement_events",
+          "seed.jaffle_corp_family_projection.raw_settlement_events"
+        ]
+      ],
+      "model": {
+        "fqn": [
+          "jaffle_corp_family_projection",
+          "reconciliation",
+          "settlement_events"
+        ],
+        "materialized": "table",
+        "tags": [
+          "settlements",
+          "reconciled"
+        ]
+      },
+      "allExpectedBehaviorVerified": true
+    }
+  ],
+  "localValidation": {
+    "command": "scripts/validate_local.sh",
+    "exitCode": 0,
+    "elapsedSeconds": 352.7294,
+    "logSha256": "508aa238c754d992e5b21403b4af4871cf4e46a37f9b5c3cd7761ef8bf7dd109"
+  }
+}

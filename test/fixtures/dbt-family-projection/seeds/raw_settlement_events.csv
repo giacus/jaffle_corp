@@ -1,0 +1,4 @@
+settlement_event_id,customer_id,occurred_at,gross_amount,settled_amount
+settlement_001,customer_001,2026-01-01 09:00:00,20.00,20.00
+settlement_002,customer_002,2026-01-01 10:00:00,12.00,0.00
+settlement_003,customer_001,2026-01-02 11:00:00,18.00,15.00
